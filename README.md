@@ -6,7 +6,7 @@ Tap the Globe (Fn) key to switch between your enabled macOS keyboard layouts. Th
 
 In this recording, **Shift + 3** was sent **45 ms** after releasing **Fn** and typed **£** in TextEdit.
 
-## Install from source
+## Build it yourself
 
 You need an Apple Silicon Mac running macOS 13 or later, the Xcode Command Line Tools, and at least two enabled input sources in System Settings → Keyboard → Text Input.
 
@@ -17,6 +17,25 @@ cd globe-switcher
 ```
 
 The installer compiles the Swift source locally, runs a self-test, and sets up a LaunchAgent for your account. It starts at login and uses the layouts already enabled on your Mac. A normal installation requires neither Accessibility nor Input Monitoring permission.
+
+<details>
+<summary>Build with a coding agent</summary>
+
+```text
+Build and install Globe Switcher on this Mac from source.
+https://github.com/maksimzayats/globe-switcher
+
+Use my existing checkout of that repository or clone it using my GitHub access.
+Check for Apple Silicon, macOS 13 or later, the Xcode Command Line Tools, and
+at least two enabled keyboard layouts.
+
+Review GlobeSwitcher.swift and manage.sh. Run ./manage.sh install to compile
+the helper locally and start its user LaunchAgent. Keep my current keyboard
+layouts. Verify that ./manage.sh status reports the helper is running, then
+tell me which commit is installed and how to uninstall it.
+```
+
+</details>
 
 Run `./manage.sh status` to see the running state and installed commit. To update, review and check out the revision you want, then run `./manage.sh install` again. The installed helper makes no network requests and has no automatic updater.
 
