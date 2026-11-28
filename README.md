@@ -6,7 +6,7 @@ Tap the Globe (Fn) key to switch between your enabled macOS keyboard layouts. Th
 
 In this recording, **Shift + 3** was sent **45 ms** after releasing **Fn** and typed **£** in TextEdit.
 
-## Build it yourself
+## Install from source
 
 You need an Apple Silicon Mac running macOS 13 or later, the Xcode Command Line Tools, and at least two enabled input sources in System Settings → Keyboard → Text Input.
 
@@ -18,28 +18,35 @@ cd globe-switcher
 
 The installer compiles the Swift source locally, runs a self-test, and sets up a LaunchAgent for your account. It starts at login and uses the layouts already enabled on your Mac. A normal installation requires neither Accessibility nor Input Monitoring permission.
 
-<details>
-<summary>Build with a coding agent</summary>
-
-```text
-Build and install Globe Switcher on this Mac from source.
-https://github.com/maksimzayats/globe-switcher
-
-Use my existing checkout of that repository or clone it using my GitHub access.
-Check for Apple Silicon, macOS 13 or later, the Xcode Command Line Tools, and
-at least two enabled keyboard layouts.
-
-Review GlobeSwitcher.swift and manage.sh. Run ./manage.sh install to compile
-the helper locally and start its user LaunchAgent. Keep my current keyboard
-layouts. Verify that ./manage.sh status reports the helper is running, then
-tell me which commit is installed and how to uninstall it.
-```
-
-</details>
-
 Run `./manage.sh status` to see the running state and installed commit. To update, review and check out the revision you want, then run `./manage.sh install` again. The installed helper makes no network requests and has no automatic updater.
 
 Run `./manage.sh uninstall` to stop the helper, remove its files, and restore the original macOS Globe-key action.
+
+## Build it yourself
+
+Give this prompt to a coding agent to build your own version from scratch.
+
+<details>
+<summary>Prompt for a coding agent</summary>
+
+```text
+Build a small Swift utility from scratch for my Mac. I want to tap the
+Globe (Fn) key and keep typing in the next keyboard layout immediately.
+
+Switch on key release after a tap of Fn by itself, with no input picker.
+Cycle through the layouts already enabled in macOS. Preserve Fn shortcuts
+such as Fn + Delete and Fn + arrow keys.
+
+Write the source locally using macOS system frameworks. Keep the utility
+offline and avoid collecting typed text. Explain any macOS permissions or
+private APIs it needs.
+
+Build it locally and set it up to start at login for my account. Include a
+way to uninstall it and restore the original Fn setting. Verify that a tap
+switches layouts and an Fn shortcut still works.
+```
+
+</details>
 
 ## How it works
 
