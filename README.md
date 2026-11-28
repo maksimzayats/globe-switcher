@@ -30,20 +30,39 @@ Give this prompt to a coding agent to build your own version from scratch.
 <summary>Prompt for a coding agent</summary>
 
 ```text
-Build a small Swift utility from scratch for my Mac. I want to tap the
-Globe (Fn) key and keep typing in the next keyboard layout immediately.
+Build a small Swift utility from scratch for my Mac. A solo tap of Globe (Fn)
+should cycle to the next enabled keyboard layout immediately on release,
+without opening an input picker.
 
-Switch on key release after a tap of Fn by itself, with no input picker.
-Cycle through the layouts already enabled in macOS. Preserve Fn shortcuts
-such as Fn + Delete and Fn + arrow keys.
+1. Detect the tap. Start with an AppKit global monitor for .flagsChanged.
+   Look for kVK_Function and track the .function flag on press and release.
+   Cancel the tap if I hold Fn past the tap threshold, hold another modifier,
+   or press another key while Fn is down. Use event timing, for example
+   CGEventSource.secondsSinceLastEventType, to detect intervening key presses
+   without reading typed text. Let macOS handle Fn + Delete and Fn + arrow keys.
 
-Write the source locally using macOS system frameworks. Keep the utility
-offline and avoid collecting typed text. Explain any macOS permissions or
-private APIs it needs.
+2. Switch the layout. Use Text Input Source Services to list enabled,
+   selectable keyboard input sources. Read the current source at each tap,
+   match it by input-source ID, and try TISSelectInputSource for the next one.
+   Wrap back to the first source at the end. Skip the switch if fewer than
+   two sources are available. Start the switch on release without a timer.
 
-Build it locally and set it up to start at login for my account. Include a
-way to uninstall it and restore the original Fn setting. Verify that a tap
-switches layouts and an Fn shortcut still works.
+3. Handle the built-in action. Save the current “Press Globe key to” setting.
+   Use “Do Nothing” for the standalone tap so macOS and the helper do not
+   both switch layouts. Keep Globe mapped as a modifier. Confirm that Fn
+   events still arrive with that setting on this Mac. Explain any extra
+   permissions or private APIs the working approach requires.
+
+4. Build and install. Compile locally with swiftc and use a per-user
+   LaunchAgent for startup at login. Keep the utility offline and avoid
+   recording keystrokes. Provide status and uninstall commands. Restore the
+   original Globe setting if setup fails or when I uninstall the helper.
+
+5. Test the result. In TextEdit, tap Fn and immediately type a character
+   that differs between my layouts. Check that the first character uses the
+   new layout. If the character is wrong despite the menu bar changing,
+   check how the new source reaches the focused app. Also test rapid taps,
+   a long hold, and Fn + Delete. Report what you verified on this Mac.
 ```
 
 </details>
