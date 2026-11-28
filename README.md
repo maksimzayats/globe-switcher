@@ -2,6 +2,10 @@
 
 Tap the Globe (Fn) key to switch between your enabled macOS keyboard layouts. The switch happens when you release the key, without opening the centre-screen input picker. Fn combinations such as Fn + Delete and Fn + arrow keys still work.
 
+![The macOS Input menu switches from US to GB and TextEdit types a pound sign.](screenshots/fn-switch.gif)
+
+In this recording, **Shift + 3** was sent **45 ms** after releasing **Fn** and typed **£** in TextEdit.
+
 ## Install from source
 
 You need an Apple Silicon Mac running macOS 13 or later, the Xcode Command Line Tools, and at least two enabled input sources in System Settings → Keyboard → Text Input.
